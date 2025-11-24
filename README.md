@@ -1,73 +1,214 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="200" alt="Nest Logo" /></a>
-</p>
+# BIMP v2 API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+**Business Investment Management Platform** - A comprehensive real estate investment management backend built with NestJS.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://coveralls.io/github/nestjs/nest?branch=master" target="_blank"><img src="https://coveralls.io/repos/github/nestjs/nest/badge.svg?branch=master#9" alt="Coverage" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Overview
 
-## Description
+BIMP (Business Investment Management Platform) is a multi-tenant SaaS platform designed for real estate agencies to manage their properties, sales, commissions, investments, and client relationships. The platform supports hierarchical commission structures, payment processing, and comprehensive reporting.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## Features
 
-## Installation
+- **Multi-Tenancy**: Complete tenant isolation with agency-based data segregation
+- **User Management**: Role-based access control (SUPER_ADMIN, BUSINESS, ADMIN, CLIENT, REALTOR)
+- **Product Management**: Land, buildings, and investment products with pricing and payment plans
+- **Sales & Payments**: Sales tracking with installment payment support via Paystack
+- **Commission System**: Hierarchical commission rules, split policies, and promotions
+- **Investment Management**: Investment products with user investment tracking
+- **Wallet & Transactions**: Digital wallets with transaction history
+- **Document Generation**: Template-based document generation
+- **Notifications**: Email notifications with customizable templates
+- **File Storage**: Cloudinary integration for file uploads
 
-```bash
-$ npm install
+## Tech Stack
+
+- **Framework**: NestJS v9 with Express adapter
+- **Language**: TypeScript
+- **Database**: PostgreSQL with TypeORM
+- **Caching**: Redis
+- **Authentication**: JWT with Passport
+- **Authorization**: CASL-based authority system
+- **File Storage**: Cloudinary
+- **Payment Processing**: Paystack
+- **API Documentation**: Swagger/OpenAPI
+- **Internationalization**: nestjs-i18n
+
+## Project Structure
+
+```
+src/
+├── common/                    # Shared utilities, decorators, and base classes
+│   ├── decorators/           # Custom decorators (auth, validation)
+│   ├── enumerations/         # Application enums
+│   ├── filters/              # Exception filters
+│   ├── logger/               # Logging service
+│   └── utils/                # Utility functions and constants
+├── config/                    # Configuration modules
+├── database/                  # Database setup
+│   ├── migrations/           # TypeORM migrations
+│   ├── redis/                # Redis service
+│   └── seeders/              # Database seeders
+├── events/                    # Event listeners and subscribers
+├── i18n/                      # Internationalization files
+└── modules/                   # Feature modules
+    ├── commission-domain/    # Commission management
+    ├── document-domain/      # Document templates and generation
+    ├── financial-domain/     # Wallets and transactions
+    ├── integration/          # Third-party integrations (Paystack)
+    ├── investment-domain/    # Investment products and user investments
+    ├── multi-tenancy-domain/ # Agency/tenant management
+    ├── notification/         # Email and notifications
+    ├── product-domain/       # Products, sales, payments
+    ├── security/             # Authentication and authorization
+    ├── settings-domain/      # Application settings
+    ├── storage/              # File storage (Cloudinary)
+    └── user-domain/          # Users, clients, realtors
 ```
 
-## Running the app
+## Getting Started
+
+### Prerequisites
+
+- Node.js v18+
+- PostgreSQL 14+
+- Redis 6+
+- npm or yarn
+
+### Installation
 
 ```bash
-# development
-$ npm run start
+# Install dependencies
+npm install
 
-# watch mode
-$ npm run start:dev
+# Copy environment file
+cp .env.example .env
 
-# production mode
-$ npm run start:prod
+# Configure your environment variables in .env
 ```
 
-## Test
+### Environment Variables
+
+Key environment variables to configure:
+
+```env
+# Database
+DATABASE_HOST=localhost
+DATABASE_PORT=5432
+DATABASE_USERNAME=postgres
+DATABASE_PASSWORD=your_password
+DATABASE_NAME=bimp_db
+
+# Redis
+REDIS_HOST=localhost
+REDIS_PORT=6379
+
+# JWT
+JWT_SECRET=your_jwt_secret
+JWT_EXPIRES_IN=1d
+
+# Cloudinary
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+
+# Paystack
+PAYSTACK_SECRET_KEY=your_paystack_secret
+```
+
+### Database Setup
 
 ```bash
-# unit tests
-$ npm run test
+# Run migrations
+npm run migration:run
 
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+# Seed initial data
+npm run seed
 ```
 
-## Support
+### Running the Application
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+```bash
+# Development mode (with hot-reload)
+npm run start:dev
 
-## Stay in touch
+# Debug mode
+npm run start:debug
 
-- Author - [Kamil Myśliwiec](https://kamilmysliwiec.com)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+# Production mode
+npm run build
+npm run start:prod
+```
+
+### API Documentation
+
+Once the application is running, access the Swagger documentation at:
+```
+http://localhost:3000/api/docs
+```
+
+## Available Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run start:dev` | Start in development mode with hot-reload |
+| `npm run start:debug` | Start in debug mode with Node inspector |
+| `npm run build` | Compile TypeScript to dist/ |
+| `npm run test` | Run unit tests |
+| `npm run test:watch` | Run tests in watch mode |
+| `npm run test:cov` | Generate test coverage report |
+| `npm run test:e2e` | Run end-to-end tests |
+| `npm run lint` | Run ESLint with auto-fix |
+| `npm run format` | Run Prettier formatting |
+| `npm run migration:run` | Run pending migrations |
+| `npm run migration:revert` | Revert last migration |
+| `npm run seed` | Run database seeders |
+
+## User Roles
+
+| Role | Description |
+|------|-------------|
+| `SUPER_ADMIN` | Platform super administrator with full access |
+| `BUSINESS` | Agency/business owner with agency-wide access |
+| `ADMIN` | Agency administrator for day-to-day operations |
+| `CLIENT` | End-user/buyer of properties |
+| `REALTOR` | Real estate agent who facilitates sales |
+
+## Authorization
+
+The platform uses a CASL-based authority system. Protected endpoints require specific authorities:
+
+```typescript
+@UseGuards(JwtAuthGuard, AuthorityGuard)
+@RequireAuthorities('SUPER_ADMIN')
+@Post('/create')
+async createAgency(@Body() dto: CreateAgencyDto) {
+  // Only SUPER_ADMIN can access
+}
+```
+
+## API Versioning
+
+All API endpoints are versioned:
+```
+/api/v1/agency
+/api/v1/user
+/api/v1/product
+```
+
+## Multi-Tenancy
+
+The platform implements multi-tenancy at the database level:
+- Each agency operates as an isolated tenant
+- All entities include a `tenant_id` for data isolation
+- SUPER_ADMIN can access all tenants
+- Other roles are scoped to their assigned tenant
+
+## Contributing
+
+1. Create a feature branch from `master`
+2. Make your changes following the existing code patterns
+3. Write/update tests as needed
+4. Submit a pull request
 
 ## License
 
-Nest is [MIT licensed](LICENSE).
+This project is proprietary software. All rights reserved.
