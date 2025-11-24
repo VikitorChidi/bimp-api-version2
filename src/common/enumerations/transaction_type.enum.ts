@@ -1,0 +1,7 @@
+export enum TransactionType {
+  NOT_SPECIFIED = 'NOT_SPECIFIED',
+  PAYMENT = "PAYMENT",
+  COMMISSION = "COMMISSION",
+  TOPUP = "TOPUP",
+  PAYOUT = "PAYOUT",
+}

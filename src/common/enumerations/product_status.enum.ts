@@ -1,0 +1,6 @@
+export enum ProductStatus {
+  NOT_SPECIFIED = "NOT_SPECIFIED",
+  AVAILABLE = "AVAILABLE",
+  SOLD = "SOLD",
+  RESERVED = "RESERVED",
+}

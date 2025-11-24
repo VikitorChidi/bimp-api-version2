@@ -1,0 +1,8 @@
+export enum FileType {
+  NOT_SPECIFIED = 'NOT_SPECIFIED',
+  IMAGE = 'IMAGE',
+  VIDEO = 'VIDEO',
+  AUDIO = 'AUDIO',
+  DOCUMENT = 'DOCUMENT',
+  OTHER = 'OTHER'
+}

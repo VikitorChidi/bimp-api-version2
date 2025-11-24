@@ -1,0 +1,50 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "lib": ["esnext", "dom"],
+    "declaration": true,
+    "removeComments": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "allowSyntheticDefaultImports": true,
+    "target": "es2022",
+    "sourceMap": true,
+    "outDir": "./dist",
+    "baseUrl": "./",
+    "incremental": true,
+    "tsBuildInfoFile": "./dist/tsconfig.tsbuildinfo",
+    "skipLibCheck": true,
+    "strictNullChecks": false,
+    "noImplicitAny": false,
+    "strictBindCallApply": false,
+    "forceConsistentCasingInFileNames": false,
+    "noFallthroughCasesInSwitch": false,
+    "paths": {
+      "@common/*": ["src/common/*"],
+      "@config/*": ["src/config/*"],
+      "@database/*": ["src/database/*"],
+      "@events/*": ["src/events/*"],
+      "@test/*": ["src/test/*"],
+      "@modules/*": ["src/modules/*"],
+      "@security/*": ["src/modules/security/*"],
+      "@integration/*": ["src/modules/integration/*"],
+      "@notification/*": ["src/modules/notification/*"],
+      "@storage/*": ["src/modules/storage/*"],
+      "@multi-tenancy/*": ["src/modules/multi-tenancy-domain/*"],
+      "@user-domain/*": ["src/modules/user-domain/*"],
+      "@product-domain/*": ["src/modules/product-domain/*"],
+      "@financial-domain/*": ["src/modules/financial-domain/*"],
+      "@investment-domain/*": ["src/modules/investment-domain/*"],
+      "@document-domain/*": ["src/modules/document-domain/*"],
+      "@settings-domain/*": ["src/modules/settings-domain/*"],
+      "@commission-domain/*": ["src/modules/commission-domain/*"]
+    }
+  },
+  "exclude": [
+    "node_modules",
+    "dist",
+    "test",
+    "**/*spec.ts",
+    "**/*test.ts"
+  ]
+}

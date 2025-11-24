@@ -1,0 +1,6 @@
+export enum RequestStatus {
+  NOT_SPECIFIED = "NOT_SPECIFIED",
+  PENDING = "PENDING",
+  APPROVED = "APPROVED",
+  DECLINED = "DECLINED",
+}

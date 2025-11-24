@@ -1,0 +1,6 @@
+export enum UserInvestmentStatus {
+  NOT_SPECIFIED = "NOT_SPECIFIED",
+  APPROVED = "APPROVED",
+  DECLINED = "DECLINED",
+  RESERVED = "RESERVED",
+}

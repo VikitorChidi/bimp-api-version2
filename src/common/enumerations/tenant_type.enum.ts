@@ -1,0 +1,6 @@
+export enum TenantType {
+  NOT_SPECIFIED = 'NOT_SPECIFIED',
+  GLOBAL = 'GLOBAL',
+  TENANT = 'TENANT',
+  SUB_TENANT = 'SUB_TENANT',
+}

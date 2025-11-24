@@ -1,0 +1,6 @@
+export enum WalletType {
+  NOT_SPECIFIED = "NOT_SPECIFIED",
+  BUSINESS = "BUSINESS",
+  CLIENT = "CLIENT",
+  REALTOR = "REALTOR",
+}

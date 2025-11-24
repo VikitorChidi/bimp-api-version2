@@ -1,0 +1,6 @@
+export enum RequestType {
+  NOT_SPECIFIED = "NOT_SPECIFIED",
+  OWNERSHIP = "OWNERSHIP",
+  PLOT = "PLOT",
+  PAYMENT_PLAN = "PAYMENT_PLAN",
+}
